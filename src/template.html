@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pugni e Terra</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f1ea;--ink:#12141a;--soft:#5a5d66;--line:#cfcabd;--L:#2f6bff;--R:#ff5a1f;--Y:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font:900 clamp(46px,11vw,92px)/.9 "Arial Black",Roboto,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 18px}h1 i{font-style:normal;color:var(--L)}h1 b{color:#d9420b}
+p{margin:0 0 14px;max-width:60ch}h2{font-size:18px;margin:32px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px}button:focus-visible{outline:4px solid var(--L);outline-offset:3px}
+.row button{background:transparent;border:2px solid var(--line);padding:12px 18px;min-height:52px;font-weight:600;text-align:left}.row button small{display:block;font-weight:400;color:var(--soft)}
+.row button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.row button[aria-pressed=true] small{color:#c9cbd3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 10px}#go{background:var(--R);color:var(--ink);border:0;font-weight:800;font-size:22px;padding:18px 30px;min-height:64px}#go:disabled{background:var(--line);color:var(--soft);cursor:not-allowed}
+#demo{background:transparent;border:2px solid var(--ink);padding:16px 22px;font-weight:700}#note{color:var(--soft);min-height:1.5em}
+ul,dl{margin:0;padding:0;list-style:none}li{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--line)}li b{min-width:104px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px}dt{font-weight:700}dd{margin:0}.s{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}
+@media(max-width:480px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+#stage{position:fixed;inset:0;display:none;background:#141720}.playing #stage{display:block}.playing main{display:none}#bar{position:absolute;z-index:2;top:16px;right:16px;display:flex;gap:10px}#songs span{display:flex;gap:4px}.row .del{font-weight:500;padding:12px;border-style:dashed}#pick{margin-top:12px;background:var(--Y);border:0;font-weight:700;padding:14px 20px;min-height:52px}#songs button:first-child{max-width:100%;overflow-wrap:anywhere}#bar button{background:#fff;border:0;padding:12px 18px;font-weight:700}
+</style></head><body>
+<main><h1><i>PUGNI</i><br>E <b>TERRA</b></h1>
+<p>Pugni e schivate a ritmo. Gli esercizi a corpo libero caricano il moltiplicatore del round dopo. Niente corsa, niente salti.</p>
+<h2>Durata: <span id="mins"></span></h2><div class="row"><button data-k="blocks" data-v="2">Breve<small>2 round</small></button><button data-k="blocks" data-v="4">Media<small>4 round</small></button><button data-k="blocks" data-v="6">Lunga<small>6 round</small></button></div>
+<h2>Velocità dei pugni</h2><div class="row"><button data-k="speed" data-v="normale">Normale</button><button data-k="speed" data-v="veloce">Veloce</button><button data-k="speed" data-v="razzo">Razzo</button></div>
+<h2>Ripetizioni</h2><div class="row"><button data-k="level" data-v="facile">Poche</button><button data-k="level" data-v="medio">Medie</button><button data-k="level" data-v="duro">Tante</button></div>
+<h2>Esercizi</h2><div class="row"><button data-k="ex" data-v="squat">Squat<small data-goal="squat"></small></button><button data-k="ex" data-v="pushup">Piegamenti<small data-goal="pushup"></small></button><button data-k="ex" data-v="situp">Addominali<small data-goal="situp"></small></button><button data-k="ex" data-v="plank">Plank<small data-goal="plank"></small></button></div>
+<h2>Cosa vedi intorno</h2><div class="row"><button data-k="view" data-v="mix">Misto<small>sfondo nei round, stanza a terra</small></button><button data-k="view" data-v="ar">Solo la tua stanza</button><button data-k="view" data-v="vr">Solo sfondo</button></div>
+<h2>Canzoni</h2><p>Ogni round usa la canzone successiva. Ritmo, colpi, colori e sfondo cambiano con lei.</p><div class="row" id="songs"></div><button id="pick">Aggiungi le tue canzoni</button><input id="file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden>
+<div class="cta"><button id="go" disabled>Entra nel visore</button><button id="demo">Guarda l’anteprima</button></div><p id="note" role="status"></p>
+<h2>Come si gioca</h2><dl>
+<dt><span class="s" style="background:var(--L)"></span>Blu</dt><dd>Colpisci con la sinistra.</dd><dt><span class="s" style="background:var(--R)"></span>Arancione</dt><dd>Colpisci con la destra.</dd>
+<dt>Freccia sul bersaglio</dt><dd>Di lato è un gancio, in su è un montante.</dd><dt>Barriera gialla</dt><dd>Sposta la testa verso la freccia, o piegati sulle gambe.</dd><dt>Squat</dt><dd>Comprimi la molla, risali e lanci la palla.</dd><dt>Piegamenti</dt><dd>Ogni discesa sfonda uno strato di pavimento.</dd><dt>Addominali</dt><dd>Salendo sfondi il bersaglio di carta.</dd><dt>Plank</dt><dd>Ogni secondo accende un settore attorno al nucleo.</dd><dt>A o X</dt><dd>Pausa. Nel recupero, B o Y aggiunge 20 secondi.</dd></dl>
+<h2>Prima di iniziare</h2><p>Libera almeno 2 × 2 metri, controlla lampadari e mobili, allaccia i laccetti dei controller. Fermati se senti dolore, capogiri o nausea.</p>
+<section id="histbox" hidden><h2>Ultimi allenamenti</h2><ul id="hist"></ul></section></main>
+<div id="stage"><div id="bar"><button id="next">Salta avanti</button><button id="close">Chiudi anteprima</button></div></div>
+<script>/*APP*/</script></body></html>
